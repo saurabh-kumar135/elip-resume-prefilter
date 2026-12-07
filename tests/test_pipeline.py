@@ -136,6 +136,10 @@ def test_stage1_prefilter_blocks_senior_and_closed_roles_in_picks_and_company_dr
 
 def test_fastapi_endpoints():
     client = TestClient(app)
+    root = client.get("/")
+    assert root.status_code == 200
+    assert "Elip Resume Parser" in root.text
+
     pdf_bytes = _make_synthetic_resume_pdf()
     resp = client.post("/parse-resume", files={"file": ("resume.pdf", pdf_bytes, "application/pdf")})
     assert resp.status_code == 200
