@@ -65,14 +65,17 @@ def _classify_links(urls: List[str]) -> ExtractedLinks:
     cleaned = sorted({_normalize_url(u) for u in urls if _normalize_url(u)})
     github = next((u for u in cleaned if "github.com/" in u.lower()), None)
     linkedin = next((u for u in cleaned if "linkedin.com/in/" in u.lower()), None)
+    non_social = [u for u in cleaned if u not in (github, linkedin)]
     portfolio = next(
-        (
-            u
-            for u in cleaned
-            if u not in (github, linkedin)
-            and any(h in u.lower() for h in ("vercel.app", "netlify.app", "github.io", "portfolio", ".dev", ".me"))
+        (u for u in non_social if "portfolio" in u.lower()),
+        next(
+            (
+                u
+                for u in non_social
+                if any(h in u.lower() for h in ("vercel.app", "netlify.app", "github.io", ".dev", ".me"))
+            ),
+            None,
         ),
-        None,
     )
     return ExtractedLinks(github=github, linkedin=linkedin, portfolio=portfolio, all_urls=cleaned)
 

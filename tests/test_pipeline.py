@@ -54,6 +54,7 @@ def test_real_resume_pdf_if_present():
     parsed = extract_pdf_resume(real_pdf.read_bytes(), ui_skill_limit=10)
     assert parsed.links.github == "https://github.com/saurabh-kumar135"
     assert parsed.links.linkedin == "https://linkedin.com/in/saurabhkumarrajput2"
+    assert "portfolio" in (parsed.links.portfolio or "").lower()
     assert "SQL" in parsed.skills_all
     assert "PyTorch" in parsed.skills_all
     assert "FastAPI" in parsed.skills_all
